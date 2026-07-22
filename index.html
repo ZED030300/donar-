@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Fast Food | Premium Menyu</title>
+    
+    <!-- Google Fonts: Poppins for a premium, clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES (Архитектура цвета и отступов)
+           ========================================================================== */
+        :root {
+            /* Цветовая палитра "Дорогой фастфуд" */
+            --color-cream: #FDF9F1;
+            --color-beige: #F6EFE5;
+            --color-white: #FFFFFF;
+            --color-accent-orange: #FF7E00;
+            --color-accent-light: #FFA94D;
+            --color-warm-yellow: #FFB300;
+            --color-tomato: #FF4500;
+            
+            /* Текстовые цвета */
+            --color-text-dark: #2B1C10;
+            --color-text-muted: #8C7B6F;
+            
+            /* Декоративные и фоновые */
+            --shadow-light: 0 20px 40px rgba(255, 126, 0, 0.08);
+            --shadow-hover: 0 30px 60px rgba(255, 126, 0, 0.15);
+            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            
+            /* Размеры */
+            --container-max: 1280px;
+            --radius-large: 32px;
+            --radius-medium: 20px;
+            --radius-small: 12px;
+        }
+
+        /* ==========================================================================
+           RESET & BASE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Декоративный фон (размытые пятна) */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        body::before {
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 179, 0, 0.15);
+            top: -100px;
+            left: -200px;
+        }
+        body::after {
+            width: 800px;
+            height: 800px;
+            background: rgba(255, 126, 0, 0.1);
+            top: 20%;
+            right: -300px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================================================================
+           HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 24px 0;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--color-text-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--color-accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-accent-orange);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-accent-orange), var(--color-tomato));
+            color: var(--color-white);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 20px rgba(255, 126, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(255, 126, 0, 0.4);
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-badge {
+            background-color: var(--color-beige);
+            color: var(--color-accent-orange);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--color-text-dark);
+        }
+
+        .hero-title span {
+            color: var(--color-accent-orange);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .hero-image-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-main-img {
+            width: 120%;
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+            transform: scale(1.05);
+            filter: drop-shadow(0 30px 40px rgba(0,0,0,0.15));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Floating elements around hero */
+        .float-el {
+            position: absolute;
+            z-index: 1;
+            border-radius: 50%;
+            box-shadow: var(--shadow-light);
+            background: var(--color-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            animation: float-slow 8s ease-in-out infinite;
+        }
+
+        .float-1 { width: 100px; height: 100px; top: 10%; left: 0; animation-delay: 0s; padding: 10px; }
+        .float-2 { width: 140px; height: 140px; bottom: 10%; right: 10%; animation-delay: 2s; padding: 15px;}
+        .float-3 { width: 80px; height: 80px; top: 20%; right: 5%; animation-delay: 4s; padding: 8px;}
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1.05); }
+            50% { transform: translateY(-20px) scale(1.05); }
+            100% { transform: translateY(0) scale(1.05); }
+        }
+
+        @keyframes float-slow {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* ==========================================================================
+           CATEGORIES NAVIGATION
+           ========================================================================== */
+        .categories-section {
+            padding: 40px 0;
+            background: linear-gradient(to bottom, rgba(253, 249, 241, 0), var(--color-white));
+            position: sticky;
+            top: 70px;
+            z-index: 900;
+        }
+
+        .categories-list {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+            /* Hide scrollbar for clean look */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .categories-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background-color: var(--color-white);
+            border-radius: 50px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: var(--transition-smooth);
+        }
+
+        .cat-item img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .cat-item:hover {
+            box-shadow: 0 8px 25px rgba(255, 126, 0, 0.1);
+            color: var(--color-accent-orange);
+        }
+
+        .cat-item.active {
+            background: var(--color-accent-orange);
+            color: var(--color-white);
+            box-shadow: 0 10px 20px rgba(255, 126, 0, 0.3);
+        }
+
+        /* ==========================================================================
+           MENU SECTIONS (ZIG-ZAG LAYOUT)
+           ========================================================================== */
+        .menu-section {
+            padding: 80px 0;
+            background-color: var(--color-white);
+            position: relative;
+        }
+
+        .menu-section:nth-child(even) {
+            background-color: var(--color-cream);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            color: var(--color-text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--color-accent-orange);
+            margin-top: 16px;
+            border-radius: 2px;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+        }
+
+        /* The core of the Zig-Zag via Flexbox */
+        .menu-card {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+        }
+
+        .menu-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Image Wrapper */
+        .menu-card-img {
+            flex: 1;
+            position: relative;
+            border-radius: var(--radius-large);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            aspect-ratio: 4/3;
+            background: #fff;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        /* Decorative line inside image */
+        .menu-card-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-radius: var(--radius-large);
+            transition: var(--transition-smooth);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Info Wrapper */
+        .menu-card-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 20px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            background: var(--color-beige);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .meta-tag.spicy { background: #ffe4e1; color: var(--color-tomato); }
+        .meta-tag.new { background: #e0f7fa; color: #00838f; }
+
+        .menu-name {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--color-text-dark);
+        }
+
+        .menu-desc {
+            font-size: 16px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* Sizes Container - Only Flexbox */
+        .menu-sizes {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            width: 100%;
+        }
+
+        .size-box {
+            flex: 1;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: var(--radius-medium);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: default;
+            background: var(--color-white);
+        }
+
+        .size-name {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .size-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            transition: var(--transition-smooth);
+        }
+
+        /* Hover Effects */
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.08) rotate(2deg);
+            filter: brightness(1.05);
+        }
+        
+        .menu-card:hover .menu-card-img::after {
+            border-color: var(--color-accent-orange);
+            inset: 10px;
+        }
+
+        .menu-card:hover .menu-card-info {
+            transform: translateY(-5px);
+        }
+
+        .menu-card:hover .size-box {
+            border-color: var(--color-accent-orange);
+            box-shadow: 0 5px 15px rgba(255,126,0,0.1);
+        }
+
+        .menu-card:hover .size-price {
+            color: var(--color-accent-orange);
+        }
+
+        /* Smooth line animation on hover */
+        .menu-card-info::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--color-accent-orange);
+            transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 3px;
+        }
+        
+        .menu-card:nth-child(even) .menu-card-info::before {
+            left: auto;
+            right: 0;
+        }
+
+        .menu-card:hover .menu-card-info::before {
+            width: 150px;
+        }
+
+        /* ==========================================================================
+           ANIMATIONS (Intersection Observer Targets)
+           ========================================================================== */
+        .anim-slide-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .anim-slide-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .anim-fade-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .is-visible {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            background-color: var(--color-white);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-logo {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+        
+        .footer-desc {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .footer-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--color-text-dark);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-links a, .footer-links span {
+            color: var(--color-text-muted);
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent-orange);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--color-beige);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-text-dark);
+            transition: var(--transition-smooth);
+        }
+
+        .social-icon:hover {
+            background: var(--color-accent-orange);
+            color: var(--color-white);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: var(--color-text-muted);
+            font-size: 14px;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN (Media Queries)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 48px; }
+            .menu-card { gap: 30px; }
+            .menu-name { font-size: 28px; }
+            .menu-list { gap: 60px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; /* In real project: Mobile menu toggle here */ }
+            
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-content { align-items: center; }
+            
+            /* Disable zig-zag on mobile, stack normally */
+            .menu-card, .menu-card:nth-child(even) {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .menu-card-info { align-items: center; text-align: center; padding: 0; }
+            
+            .menu-sizes { flex-direction: column; }
+            
+            .anim-slide-left, .anim-slide-right {
+                transform: translateY(50px); /* Only fade-up on mobile for smoothness */
+            }
+            
+            .float-el { display: none; /* Hide floating elements on mobile to save space */ }
+        }
+
+        @media (max-width: 425px) {
+            .hero-title { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            .menu-name { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==========================================================================
+         HEADER
+         ========================================================================== -->
+    <header id="main-header">
+        <div class="container header-inner">
+            <a href="#" class="logo">Gourmet<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link">Bosh sahifa</a>
+                <a href="#menu" class="nav-link">Menyu</a>
+                <a href="#footer" class="nav-link">Biz haqimizda</a>
+                <a href="#footer" class="nav-link">Aloqa</a>
+            </nav>
+            <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">
+                Menyuni ko'rish
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content anim-slide-left">
+                <div class="hero-badge">🌟 Premium Ta'm. Haqiqiy Sifat.</div>
+                <h1 class="hero-title">Shahar bo'ylab eng <span>Mazzali</span> Fast Food</h1>
+                <p class="hero-desc">Biz siz uchun eng sifatli masalliqlardan, sevgi bilan tayyorlangan noyob ta'mlarni taqdim etamiz. O'z tajribangizni bugunoq boshlang!</p>
+                <button class="btn-primary" style="padding: 16px 40px; font-size: 18px;" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Menyuni ko'rish</button>
+            </div>
+            
+            <div class="hero-image-wrapper anim-slide-right">
+                <!-- Главный огромный бургер (Unsplash high quality) -->
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000&auto=format&fit=crop" alt="Premium Burger" class="hero-main-img" style="border-radius: 50%; box-shadow: 0 40px 60px rgba(0,0,0,0.2);">
+                
+                <!-- Плавающие декоративные элементы -->
+                <div class="float-el float-1">
+                    <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=200&auto=format&fit=crop" alt="Fries" style="border-radius: 50%; width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="float-el float-2">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=200&auto=format&fit=crop" alt="Drink" style="border-radius: 50%; width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="float-el float-3">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=200&auto=format&fit=crop" alt="Mini Burger" style="border-radius: 50%; width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         CATEGORIES NAVIGATION
+         ========================================================================== -->
+    <div class="categories-section" id="menu">
+        <div class="container">
+            <div class="categories-list">
+                <div class="cat-item active" data-target="burgerlar">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&fit=crop" alt="Burgerlar">
+                    Burgerlar
+                </div>
+                <div class="cat-item" data-target="lavash">
+                    <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=100&fit=crop" alt="Lavash">
+                    Lavash & Wrap
+                </div>
+                <div class="cat-item" data-target="donar">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=100&fit=crop" alt="Donar">
+                    Donar
+                </div>
+                <div class="cat-item" data-target="pizza">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=100&fit=crop" alt="Pizza">
+                    Pizza
+                </div>
+                <div class="cat-item" data-target="ichimliklar">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=100&fit=crop" alt="Ichimliklar">
+                    Ichimliklar
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MENU SECTIONS
+         ========================================================================== -->
+    
+    <!-- Секция 1: Бургеры -->
+    <section class="menu-section" id="burgerlar">
+        <div class="container">
+            <h2 class="section-title anim-fade-up">Premium Burgerlar</h2>
+            <div class="menu-list">
+                
+                <!-- Блюдо 1 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=800&auto=format&fit=crop" alt="Truffle Beef Burger" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag new">🔥 Yangi</span>
+                            <span class="meta-tag">⏱️ 15 min</span>
+                            <span class="meta-tag">⭐ 4.9</span>
+                            <span class="meta-tag">🔥 650 kcal</span>
+                        </div>
+                        <h3 class="menu-name">Truffle Beef Burger</h3>
+                        <p class="menu-desc">100% marmar mol go'shti, qovurilgan shampinyon, karamellangan piyoz, cheddar pishlog'i va maxsus trufel sousi bilan boyitilgan premium burger.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">45,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">55,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">65,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 2 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&auto=format&fit=crop" alt="Spicy Chicken" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag spicy">🌶️ Achchiq</span>
+                            <span class="meta-tag">⏱️ 10 min</span>
+                            <span class="meta-tag">⭐ 4.8</span>
+                        </div>
+                        <h3 class="menu-name">Spicy Crispy Chicken</h3>
+                        <p class="menu-desc">Qarsildoq tovuq filesi, halapenyo qalampiri, yangi aysberg salati va achchiq sriracha mayonezi qarsildoq bulochka ichida.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">35,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">42,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">50,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 3 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1594212691516-436fe26601cb?w=800&auto=format&fit=crop" alt="Double Cheese" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⭐ 5.0 (Hit)</span>
+                            <span class="meta-tag">🔥 850 kcal</span>
+                        </div>
+                        <h3 class="menu-name">Double Cheddar Master</h3>
+                        <p class="menu-desc">Ikki qavatli mol go'shti kotleti, ikki karra cheddar pishlog'i, bodring turshusi va klassik burger sousi. Haqiqiy go'sht shinavandalari uchun.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">55,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">68,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">80,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 4 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&auto=format&fit=crop" alt="BBQ Bacon" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⏱️ 12 min</span>
+                            <span class="meta-tag">⭐ 4.7</span>
+                        </div>
+                        <h3 class="menu-name">Smoky BBQ Burger</h3>
+                        <p class="menu-desc">Dudlangan mol go'shti, qovurilgan bekon, pomidor halqalari, qizil piyoz va barbekyu sousi qora kunjutli bulochkada.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">48,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">58,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">68,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 2: Лаваш -->
+    <section class="menu-section" id="lavash">
+        <div class="container">
+            <h2 class="section-title anim-fade-up">Lavash & Wrap</h2>
+            <div class="menu-list">
+                
+                <!-- Блюдо 5 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=800&auto=format&fit=crop" alt="Classic Beef Lavash" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⭐ 4.9</span>
+                            <span class="meta-tag">⏱️ 8 min</span>
+                        </div>
+                        <h3 class="menu-name">Classic Beef Lavash</h3>
+                        <p class="menu-desc">Yumshoq xamir, maxsus ziravorlar bilan qovurilgan lahm mol go'shti, qarsildoq fri, yangi pomidor va bodring, hamda oq sous.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (Mini)</span>
+                                <span class="size-price">28,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta (Standart)</span>
+                                <span class="size-price">34,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (Max)</span>
+                                <span class="size-price">42,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 6 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=800&auto=format&fit=crop" alt="Cheese Chicken Lavash" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag new">🔥 Pishloqli</span>
+                            <span class="meta-tag">⭐ 4.8</span>
+                        </div>
+                        <h3 class="menu-name">Cheese Chicken Wrap</h3>
+                        <p class="menu-desc">Tovuq filesi bo'laklari, ko'p miqdorda erigan motsarella va gouda pishlog'i, aysberg salati va engil sarimsoqli sous.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">26,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">32,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">40,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 7 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1649987742159-0f666f21226c?w=800&auto=format&fit=crop" alt="Spicy Mexican Wrap" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag spicy">🌶️ Olov</span>
+                            <span class="meta-tag">🔥 600 kcal</span>
+                        </div>
+                        <h3 class="menu-name">Spicy Mexican Wrap</h3>
+                        <p class="menu-desc">Qiyma, loviya, makkajo'xori, xalapenyo, qizil qalampir sousi va nachos chiplari qizil tomatli xamirda.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">30,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">36,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">44,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 8 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=800&auto=format&fit=crop" alt="Fitness Wrap" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag">🥗 Parhezli</span>
+                            <span class="meta-tag">🔥 320 kcal</span>
+                        </div>
+                        <h3 class="menu-name">Fitness Veggie Wrap</h3>
+                        <p class="menu-desc">Tandirda yopilgan butun bug'doyli xamir, grilda pishirilgan sabzavotlar, pishloq feta va engil zaytun yog'i.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">22,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">28,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">34,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 3: Donar -->
+    <section class="menu-section" id="donar">
+        <div class="container">
+            <h2 class="section-title anim-fade-up">Turk Donarlari</h2>
+            <div class="menu-list">
+                
+                <!-- Блюдо 9 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=800&auto=format&fit=crop" alt="Iskender Donar" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⭐ 5.0</span>
+                            <span class="meta-tag">⏱️ 12 min</span>
+                        </div>
+                        <h3 class="menu-name">Iskender Donar</h3>
+                        <p class="menu-desc">Tandirdan chiqqan issiq non bo'laklari ustida nozik kesilgan mol go'shti donari, qaynagan sariyog', pomidor sousi va qatiq.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (Porsiya)</span>
+                                <span class="size-price">55,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">75,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (Oilaviy)</span>
+                                <span class="size-price">110,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 10 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=800&auto=format&fit=crop" alt="Pide Donar" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag new">🔥 Yangi</span>
+                        </div>
+                        <h3 class="menu-name">Pide Donar Chicken</h3>
+                        <p class="menu-desc">Yumshoq turk pidesi ichiga solingan sharbatli tovuq go'shti, pomidor, piyoz, maydanoz va qizil karam.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">32,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">40,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">48,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Блюдо 11 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=800&auto=format&fit=crop" alt="Rice Donar" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⏱️ 10 min</span>
+                            <span class="meta-tag">🔥 750 kcal</span>
+                        </div>
+                        <h3 class="menu-name">Palov (Rice) Donar</h3>
+                        <p class="menu-desc">Sariyog'da qovurilgan xushbo'y guruch ustiga solingan mol go'shti donari, yonida yangi salat bilan tortiladi.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">40,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">50,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">65,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 12 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&auto=format&fit=crop" alt="Durum" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⭐ 4.6</span>
+                        </div>
+                        <h3 class="menu-name">Durum Donar (Rolled)</h3>
+                        <p class="menu-desc">Yupqa xamirga o'ralgan donar go'shti, piyoz, pomidor, fri va maxsus turk sousi. Qulay va to'yimli.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">28,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">35,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">45,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 4: Pizza -->
+    <section class="menu-section" id="pizza">
+        <div class="container">
+            <h2 class="section-title anim-fade-up">Italiyan Pizzasi</h2>
+            <div class="menu-list">
+                
+                <!-- Блюдо 13 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=800&auto=format&fit=crop" alt="Pepperoni" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag spicy">🌶️ Achchiq</span>
+                            <span class="meta-tag">⭐ 5.0</span>
+                            <span class="meta-tag">⏱️ 20 min</span>
+                        </div>
+                        <h3 class="menu-name">Classic Pepperoni</h3>
+                        <p class="menu-desc">Haqiqiy motsarella pishlog'i, achchiq pepperoni kolbasasi halqalari, pomidor sousi va oregano yupqa xamirda.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (25 sm)</span>
+                                <span class="size-price">65,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta (30 sm)</span>
+                                <span class="size-price">85,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (35 sm)</span>
+                                <span class="size-price">105,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 14 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop" alt="Margherita" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag">🥗 Veg</span>
+                            <span class="meta-tag">⭐ 4.8</span>
+                        </div>
+                        <h3 class="menu-name">Margherita Premium</h3>
+                        <p class="menu-desc">Italiya klassikasi. Yangi pomidor, reyhan barglari, ko'p miqdorda motsarella va oliy navli zaytun yog'i.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (25 sm)</span>
+                                <span class="size-price">55,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta (30 sm)</span>
+                                <span class="size-price">70,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (35 sm)</span>
+                                <span class="size-price">85,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 15 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&auto=format&fit=crop" alt="Mix Meat" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag new">🔥 Go'shtli Mix</span>
+                            <span class="meta-tag">🔥 1200 kcal</span>
+                        </div>
+                        <h3 class="menu-name">Meat Lovers Supreme</h3>
+                        <p class="menu-desc">Mol go'shti bo'laklari, tovuq filesi, kolbasa, qizil piyoz, qo'ziqorin, barbekyu sousi va motsarella. Haqiqiy bayram!</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (25 sm)</span>
+                                <span class="size-price">75,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta (30 sm)</span>
+                                <span class="size-price">95,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (35 sm)</span>
+                                <span class="size-price">120,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 16 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&auto=format&fit=crop" alt="Cheese Pizza" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⭐ 4.9</span>
+                        </div>
+                        <h3 class="menu-name">To'rt Pishloq (Quattro Formaggi)</h3>
+                        <p class="menu-desc">Motsarella, dorblu (ko'k pishloq), parmesan va gouda. Oq qaymoqli sous ustida pishloq dengizi.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (25 sm)</span>
+                                <span class="size-price">70,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta (30 sm)</span>
+                                <span class="size-price">90,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (35 sm)</span>
+                                <span class="size-price">110,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 5: Ichimliklar va Qo'shimchalar (Drinks & Fries) -->
+    <section class="menu-section" id="ichimliklar">
+        <div class="container">
+            <h2 class="section-title anim-fade-up">Ichimliklar & Fri</h2>
+            <div class="menu-list">
+                
+                <!-- Блюдо 17 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=800&auto=format&fit=crop" alt="French Fries" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag">⭐ 4.9</span>
+                            <span class="meta-tag">⏱️ 5 min</span>
+                        </div>
+                        <h3 class="menu-name">Qarsildoq Fri (French Fries)</h3>
+                        <p class="menu-desc">Oltin rangda qovurilgan, usti qarsildoq, ichi yumshoq premium kartoshka frilari. Maxsus ziravorlar bilan.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">12,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">16,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">22,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 18 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1623168128292-23c34e815bc6?w=800&auto=format&fit=crop" alt="Lemonade" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag new">❄️ Muzdek</span>
+                        </div>
+                        <h3 class="menu-name">Fresh Sitrus Limonad</h3>
+                        <p class="menu-desc">Yangi siqilgan limon va apelsin sharbati, yalpiz barglari va muz bo'laklari bilan tetiklashtiruvchi ichimlik.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (0.3L)</span>
+                                <span class="size-price">15,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta (0.5L)</span>
+                                <span class="size-price">22,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (1L)</span>
+                                <span class="size-price">35,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 19 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-left">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&auto=format&fit=crop" alt="Coffee" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-right">
+                        <div class="menu-meta">
+                            <span class="meta-tag">☕ Qaynoq</span>
+                        </div>
+                        <h3 class="menu-name">Premium Cappuccino</h3>
+                        <p class="menu-desc">100% Arabica loviyalaridan tayyorlangan espresso va ipakdek ko'pirtirilgan sut. Kunni boshlash uchun eng yaxshi tanlov.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik</span>
+                                <span class="size-price">18,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta</span>
+                                <span class="size-price">24,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta</span>
+                                <span class="size-price">30,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блюдо 20 -->
+                <div class="menu-card">
+                    <div class="menu-card-img anim-slide-right">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&auto=format&fit=crop" alt="Dessert" loading="lazy">
+                    </div>
+                    <div class="menu-card-info anim-slide-left">
+                        <div class="menu-meta">
+                            <span class="meta-tag">🍰 Shirinlik</span>
+                            <span class="meta-tag">⭐ 5.0</span>
+                        </div>
+                        <h3 class="menu-name">Shokoladli Lava Cake</h3>
+                        <p class="menu-desc">Ichi suyuq issiq shokoladli premium keks. Yonida vanilli muzqaymoq sharchasi bilan birga tortiladi.</p>
+                        <div class="menu-sizes">
+                            <div class="size-box">
+                                <span class="size-name">Kichik (1 dona)</span>
+                                <span class="size-price">25,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">O'rta (2 dona)</span>
+                                <span class="size-price">45,000 UZS</span>
+                            </div>
+                            <div class="size-box">
+                                <span class="size-name">Katta (3 dona)</span>
+                                <span class="size-price">60,000 UZS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col" style="flex: 2;">
+                    <a href="#" class="logo footer-logo">Gourmet<span>.</span></a>
+                    <p class="footer-desc">Bizning missiyamiz – mijozlarimizga eng sifatli va mazzali taomlarni, eng yuqori darajadagi xizmat ko'rsatish bilan taqdim etishdir. Har bir tishlamda muhabbat bor.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">In</a>
+                        <a href="#" class="social-icon">Tg</a>
+                        <a href="#" class="social-icon">Fb</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Aloqa</h4>
+                    <div class="footer-links">
+                        <span>📍 Toshkent sh., Amir Temur shox ko'chasi, 1A</span>
+                        <a href="tel:+998991234567">📞 +998 99 123 45 67</a>
+                        <span>🕒 Har kuni: 10:00 - 23:00</span>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Bo'limlar</h4>
+                    <div class="footer-links">
+                        <a href="#burgerlar">🍔 Burgerlar</a>
+                        <a href="#lavash">🌯 Lavash & Wrap</a>
+                        <a href="#donar">🥙 Donar</a>
+                        <a href="#pizza">🍕 Pizza</a>
+                        <a href="#ichimliklar">🥤 Ichimliklar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 Gourmet Fast Food. Barcha huquqlar himoyalangan.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT
+         ========================================================================== -->
+    <script>
+        /*
+         * Архитектура JS: Vanilla JS, строгое разделение логики.
+         * Оптимизировано для производительности (использование IntersectionObserver вместо onscroll).
+         */
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. HEADER SCROLL LOGIC
+            const header = document.getElementById('main-header');
+            
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            
+            // 2. INTERSECTION OBSERVER FOR ANIMATIONS (Высокая производительность, никаких лагов)
+            const animationObserverOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Элемент появляется когда виден на 15%
+            };
+
+            const animationObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Если нужно чтобы анимация проигрывалась один раз, раскомментируй строку ниже:
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, animationObserverOptions);
+
+            // Находим все элементы с анимациями
+            const animatedElements = document.querySelectorAll('.anim-slide-left, .anim-slide-right, .anim-fade-up');
+            animatedElements.forEach(el => {
+                animationObserver.observe(el);
+            });
+
+            // 3. CATEGORIES NAVIGATION & SCROLL TRACKING
+            const categoryItems = document.querySelectorAll('.cat-item');
+            const menuSections = document.querySelectorAll('.menu-section');
+            
+            // Click to scroll
+            categoryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const targetId = item.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        // Учитываем высоту фиксированного хедера и категории (примерно 150px)
+                        const offset = 150;
+                        const targetPosition = targetSection.getBoundingClientRect().top + window.scrollY - offset;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Observer for active category highlight on scroll
+            const sectionObserverOptions = {
+                root: null,
+                // Смещаем область видимости так, чтобы середина экрана триггерила смену
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        
+                        // Удаляем активный класс у всех
+                        categoryItems.forEach(item => item.classList.remove('active'));
+                        
+                        // Добавляем нужному элементу
+                        const activeItem = document.querySelector(`.cat-item[data-target="${id}"]`);
+                        if (activeItem) {
+                            activeItem.classList.add('active');
+                            
+                            // Прокручиваем контейнер категорий, чтобы активный элемент был виден
+                            const container = document.querySelector('.categories-list');
+                            const scrollLeft = activeItem.offsetLeft - (container.offsetWidth / 2) + (activeItem.offsetWidth / 2);
+                            container.scrollTo({
+                                left: scrollLeft,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            }, sectionObserverOptions);
+
+            menuSections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
